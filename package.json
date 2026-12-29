@@ -50,6 +50,7 @@
 		"@nestjs/common": "^11.0.0",
 		"@nestjs/core": "^11.0.0",
 		"@turystack/nestjs-audit": "^1.0.0",
+		"@turystack/nestjs-cache": "^2.1.0",
 		"@turystack/nestjs-config": "^1.1.0",
 		"@turystack/nestjs-database": "^5.0.0",
 		"@turystack/nestjs-logger": "^1.2.0",
@@ -86,6 +87,9 @@
 			"optional": true
 		},
 		"@turystack/nestjs-audit": {
+			"optional": true
+		},
+		"@turystack/nestjs-cache": {
 			"optional": true
 		}
 	},

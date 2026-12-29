@@ -9,6 +9,16 @@ const database = vi.hoisted(() => ({
 	reader: undefined as (() => boolean) | undefined,
 }))
 
+const cache = vi.hoisted(() => ({
+	reader: undefined as (() => boolean) | undefined,
+}))
+
+vi.mock('@turystack/nestjs-cache', () => ({
+	registerTestContextReader: (reader: (() => boolean) | undefined) => {
+		cache.reader = reader
+	},
+}))
+
 vi.mock('@turystack/nestjs-database', () => ({
 	registerAuditActor: () => undefined,
 	registerLocaleReader: () => undefined,
@@ -83,9 +93,10 @@ describe('runInTest', () => {
 	})
 })
 
-describe('LogContextBridge — the database reads the mark from here', () => {
+describe('LogContextBridge — the database and the cache read the mark from here', () => {
 	afterEach(() => {
 		database.reader = undefined
+		cache.reader = undefined
 	})
 
 	it.each([
@@ -105,7 +116,10 @@ describe('LogContextBridge — the database reads the mark from here', () => {
 
 			await bridge.onApplicationShutdown()
 
-			runInTest({}, () => expect(database.reader?.()).toBe(true))
+			runInTest({}, () => {
+				expect(database.reader?.()).toBe(true)
+				expect(cache.reader?.()).toBe(true)
+			})
 		},
 	)
 })

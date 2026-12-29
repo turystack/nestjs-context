@@ -64,6 +64,17 @@ export class LogContextBridge implements OnModuleInit, OnApplicationShutdown {
 			// Database not installed — nothing reads the locale or the mark there.
 		}
 
+		// What a test read is cached apart. Never removed, like the database's.
+		try {
+			const cache = (await import('@turystack/nestjs-cache')) as {
+				registerTestContextReader?: (reader: () => boolean) => void
+			}
+
+			cache.registerTestContextReader?.(isInTest)
+		} catch {
+			// Cache not installed — nothing keeps what a test read.
+		}
+
 		// The audit trail's `auditActor()` reads who acts from here. Inverted
 		// like the database's actor: `@turystack/nestjs-audit` never imports
 		// this package, so there is no cycle, and its synchronous helper needs

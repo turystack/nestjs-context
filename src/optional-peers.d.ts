@@ -10,3 +10,9 @@ declare module '@turystack/nestjs-audit' {
 		reader: (() => object | undefined) | undefined,
 	): void
 }
+
+declare module '@turystack/nestjs-cache' {
+	export function registerTestContextReader(
+		reader: (() => boolean) | undefined,
+	): void
+}

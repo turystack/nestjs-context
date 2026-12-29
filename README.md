@@ -44,7 +44,7 @@ pnpm add @nestjs/common @nestjs/core @turystack/nestjs-config reflect-metadata z
 Optional — install only the ones whose feature you use:
 
 ```bash
-pnpm add @turystack/nestjs-database @turystack/nestjs-logger @turystack/nestjs-observability @turystack/nestjs-audit
+pnpm add @turystack/nestjs-database @turystack/nestjs-logger @turystack/nestjs-observability @turystack/nestjs-audit @turystack/nestjs-cache
 ```
 
 ## Example
@@ -149,6 +149,7 @@ await this.markOverdue.execute(input, { reader: systemReader() }) // { kind: 'sy
 
 `runInTest({ runId }, work)` marks an operation as part of a test. Inside it
 `@turystack/nestjs-database` writes test rows; outside, it does not see them.
+`@turystack/nestjs-cache` keeps its entries apart, and
 `@turystack/nestjs-events` carries the mark to the worker. `isInTest()` and
 `currentTest()` read it.
 

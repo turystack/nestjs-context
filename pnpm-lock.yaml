@@ -11,6 +11,9 @@ importers:
       '@turystack/nestjs-audit':
         specifier: ^1.0.0
         version: 1.0.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.15(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2))(@turystack/exceptions@1.2.0)(@turystack/nestjs-database@5.0.0)(@turystack/nestjs-events@3.1.0)(@turystack/nestjs-logger@1.2.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.15(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2))(@turystack/nestjs-config@1.1.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(vitest@4.1.12)(zod@4.6.7))(reflect-metadata@0.2.2))(drizzle-orm@0.45.4(@opentelemetry/api@1.10.0))(reflect-metadata@0.2.2)(zod@4.6.7)
+      '@turystack/nestjs-cache':
+        specifier: ^2.1.0
+        version: 2.1.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.15(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2))(@turystack/nestjs-config@1.1.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(vitest@4.1.12)(zod@4.6.7))(reflect-metadata@0.2.2)(superjson@2.2.7)
     devDependencies:
       '@biomejs/biome':
         specifier: 2.5.4
@@ -457,6 +460,23 @@ packages:
       drizzle-orm: '>=0.44.0'
       reflect-metadata: ^0.2.0
       zod: ^4.0.0
+
+  '@turystack/nestjs-cache@2.1.0':
+    resolution: {integrity: sha512-Fsx9fR7xLCkZ7APIUB257PQEbo/twNqc6dJ8ft7gfOLbQVJA2RrB2gxWgMoV9lTPCgcY8TIK1bGvkL9bVgkiMA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@aws-sdk/client-dynamodb': ^3.0.0
+      '@nestjs/common': ^11.0.0
+      '@nestjs/core': ^11.0.0
+      '@turystack/nestjs-config': ^1.1.0
+      ioredis: ^5.0.0
+      reflect-metadata: ^0.2.0
+      superjson: ^2.0.0
+    peerDependenciesMeta:
+      '@aws-sdk/client-dynamodb':
+        optional: true
+      ioredis:
+        optional: true
 
   '@turystack/nestjs-config@1.1.0':
     resolution: {integrity: sha512-zRUIH2nBAIYPjUuhJqFZEuPVF5AzACEGZnS/4COJgJPTqFYIUAqacdCgZf88lFWlYqijhAPViK+Y9pTB6FWF7w==}
@@ -1855,6 +1875,14 @@ snapshots:
       drizzle-orm: 0.45.4(@opentelemetry/api@1.10.0)
       reflect-metadata: 0.2.2
       zod: 4.6.7
+
+  '@turystack/nestjs-cache@2.1.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.15(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2))(@turystack/nestjs-config@1.1.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(vitest@4.1.12)(zod@4.6.7))(reflect-metadata@0.2.2)(superjson@2.2.7)':
+    dependencies:
+      '@nestjs/common': 11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core': 11.2.15(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@turystack/nestjs-config': 1.1.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(vitest@4.1.12)(zod@4.6.7)
+      reflect-metadata: 0.2.2
+      superjson: 2.2.7
 
   '@turystack/nestjs-config@1.1.0(@nestjs/common@11.2.15(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(vitest@4.1.12)(zod@4.6.7)':
     dependencies:
