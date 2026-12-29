@@ -37,6 +37,7 @@ export type {
 export {
 	admitWorkspace,
 	externalReaderSchema,
+	openReaderFromContext,
 	READER_KINDS,
 	readerFromContext,
 	readerSchema,

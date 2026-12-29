@@ -6,6 +6,7 @@ import {
 	admitWorkspace,
 	type ExternalReader,
 	externalReaderSchema,
+	openReaderFromContext,
 	type READER_KINDS,
 	type Reader,
 	type ReaderOf,
@@ -298,6 +299,52 @@ describe('readerFromContext', () => {
 				'system' as never,
 			),
 		).toThrow('unknown audience "system"')
+	})
+})
+
+describe('openReaderFromContext', () => {
+	const profile = {
+		user_id: 'usr_1',
+	}
+
+	it('reads as the person when there is a profile', () => {
+		expect(
+			openReaderFromContext(
+				request({
+					actor: {
+						id: 'usr_1',
+					},
+				}),
+				profile,
+			),
+		).toEqual({
+			kind: 'person',
+			user_id: 'usr_1',
+		})
+	})
+
+	it.each([
+		undefined,
+		null,
+	])('reads as anyone when the profile is %s', (missing) => {
+		expect(openReaderFromContext(request(), missing)).toEqual({
+			kind: 'public',
+		})
+		expect(openReaderFromContext(undefined, missing)).toEqual({
+			kind: 'public',
+		})
+	})
+
+	it('never takes a signed-in request without its actor for a visit', () => {
+		expect(() => openReaderFromContext(request(), profile)).toThrow(
+			'the "person" audience has no actor',
+		)
+	})
+
+	it('types the reader as one of the two', () => {
+		expectTypeOf(openReaderFromContext).returns.toEqualTypeOf<
+			ReaderOf<'person' | 'public'>
+		>()
 	})
 })
 

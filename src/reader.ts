@@ -252,6 +252,33 @@ export function readerFromContext(
 }
 
 /**
+ * The reader of a route anyone may open: the person when the authentication
+ * left a profile, `public` when it did not.
+ *
+ * The profile decides, never the missing actor: a request that carries a
+ * profile and no actor is one whose authentication went wrong, and it throws,
+ * as `readerFromContext(context, 'person')` does, instead of passing for a
+ * visit.
+ *
+ * @example
+ * ```ts
+ * const reader = openReaderFromContext(this.context.get(), request.profile)
+ *
+ * return this.getProduct.execute(input, { reader })
+ * ```
+ */
+export function openReaderFromContext(
+	context: RequestContext | undefined,
+	profile: object | null | undefined,
+): ReaderOf<'person' | 'public'> {
+	const isVisit = profile === undefined || profile === null
+
+	return isVisit
+		? readerFromContext(context, 'public')
+		: readerFromContext(context, 'person')
+}
+
+/**
  * The reader of an operation on the whole organization that has just opened
  * a workspace and linked the person to it in the same transaction: a `team`
  * reader reads on in the organization's mode — the session's workspace does

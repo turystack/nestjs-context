@@ -128,6 +128,15 @@ return this.listInvoices.execute(query, { reader })
   **throws**, and so do a `team` session without an organization and
   `operator` for a session that is not one.
 
+A route anyone may open, signed in or not, takes
+`openReaderFromContext(context, profile)`: the `person` when the authentication
+left a profile, `public` when it did not. A profile with no actor in the context
+throws instead of passing for a visit.
+
+```ts
+const reader = openReaderFromContext(this.context.get(), request.profile)
+```
+
 A consumer, a scheduler or a CLI reads as the system by writing it out:
 
 ```ts
