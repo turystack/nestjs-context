@@ -92,7 +92,7 @@ describe('LogContextBridge — the database reads the mark from here', () => {
 		true,
 		false,
 	])(
-		'registers the reader with enrichLogs %s, and removes it on shutdown',
+		'registers the reader with enrichLogs %s, and keeps it when the app closes',
 		async (enrichLogs) => {
 			const bridge = new LogContextBridge({
 				enrichLogs,
@@ -105,7 +105,7 @@ describe('LogContextBridge — the database reads the mark from here', () => {
 
 			await bridge.onApplicationShutdown()
 
-			expect(database.reader).toBeUndefined()
+			runInTest({}, () => expect(database.reader?.()).toBe(true))
 		},
 	)
 })

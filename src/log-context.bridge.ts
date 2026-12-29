@@ -27,7 +27,6 @@ export class LogContextBridge implements OnModuleInit, OnApplicationShutdown {
 	private _auditRegistered = false
 	private _auditTrailRegistered = false
 	private _localeRegistered = false
-	private _testRegistered = false
 	private _traceRegistered = false
 
 	constructor(
@@ -56,9 +55,10 @@ export class LogContextBridge implements OnModuleInit, OnApplicationShutdown {
 			}
 
 			// Which rows are a test's: written marked inside one, unseen outside.
+			// Never removed: the answer holds no app's state, and closing one app
+			// must not leave another of the process blind to its tests.
 			if (typeof database.registerTestContextReader === 'function') {
 				database.registerTestContextReader(isInTest)
-				this._testRegistered = true
 			}
 		} catch {
 			// Database not installed — nothing reads the locale or the mark there.
@@ -196,15 +196,13 @@ export class LogContextBridge implements OnModuleInit, OnApplicationShutdown {
 			}
 		}
 
-		if (this._localeRegistered || this._testRegistered) {
+		if (this._localeRegistered) {
 			try {
 				const database = (await import('@turystack/nestjs-database')) as {
 					registerLocaleReader?: (reader: undefined) => void
-					registerTestContextReader?: (reader: undefined) => void
 				}
 
 				database.registerLocaleReader?.(undefined)
-				database.registerTestContextReader?.(undefined)
 			} catch {
 				// unreachable in practice: registration proved the peer is installed
 			}
