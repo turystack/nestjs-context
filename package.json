@@ -3,7 +3,7 @@
 	"name": "@turystack/nestjs-context",
 	"description": "Request-scoped context (correlation id, actor, tenant) propagated across use-cases, events and handlers via AsyncLocalStorage.",
 	"private": false,
-	"version": "1.5.0",
+	"version": "1.5.1",
 	"type": "module",
 	"packageManager": "pnpm@10.12.3",
 	"sideEffects": false,
