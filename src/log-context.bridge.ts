@@ -9,6 +9,7 @@ import {
 import { CONTEXT_MODULE_OPTIONS } from '@/context.constants.js'
 import { currentLocale } from '@/context.locale.js'
 import { getCurrentContext } from '@/context.storage.js'
+import { isInTest } from '@/context.test-scope.js'
 import type { ContextModuleOptions, RequestContext } from '@/context.types.js'
 
 /**
@@ -26,6 +27,7 @@ export class LogContextBridge implements OnModuleInit, OnApplicationShutdown {
 	private _auditRegistered = false
 	private _auditTrailRegistered = false
 	private _localeRegistered = false
+	private _testRegistered = false
 	private _traceRegistered = false
 
 	constructor(
@@ -43,14 +45,23 @@ export class LogContextBridge implements OnModuleInit, OnApplicationShutdown {
 				registerLocaleReader?: (
 					reader: (() => string | undefined) | undefined,
 				) => void
+				registerTestContextReader?: (
+					reader: (() => boolean) | undefined,
+				) => void
 			}
 
 			if (typeof database.registerLocaleReader === 'function') {
 				database.registerLocaleReader(currentLocale)
 				this._localeRegistered = true
 			}
+
+			// Which rows are a test's: written marked inside one, unseen outside.
+			if (typeof database.registerTestContextReader === 'function') {
+				database.registerTestContextReader(isInTest)
+				this._testRegistered = true
+			}
 		} catch {
-			// Database not installed — nothing reads the locale there.
+			// Database not installed — nothing reads the locale or the mark there.
 		}
 
 		// The audit trail's `auditActor()` reads who acts from here. Inverted
@@ -185,13 +196,15 @@ export class LogContextBridge implements OnModuleInit, OnApplicationShutdown {
 			}
 		}
 
-		if (this._localeRegistered) {
+		if (this._localeRegistered || this._testRegistered) {
 			try {
 				const database = (await import('@turystack/nestjs-database')) as {
 					registerLocaleReader?: (reader: undefined) => void
+					registerTestContextReader?: (reader: undefined) => void
 				}
 
 				database.registerLocaleReader?.(undefined)
+				database.registerTestContextReader?.(undefined)
 			} catch {
 				// unreachable in practice: registration proved the peer is installed
 			}

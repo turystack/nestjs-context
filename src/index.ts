@@ -14,6 +14,8 @@ export {
 	getCurrentContext,
 	runWithContext,
 } from '@/context.storage.js'
+export type { TestScope } from '@/context.test-scope.js'
+export { currentTest, isInTest, runInTest } from '@/context.test-scope.js'
 export type { TraceHeaders } from '@/context.trace.js'
 export {
 	traceIdFromAmznTraceId,

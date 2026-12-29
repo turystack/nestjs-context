@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common'
 
 import { currentLocale } from '@/context.locale.js'
 import { getCurrentContext, runWithContext } from '@/context.storage.js'
+import { isInTest } from '@/context.test-scope.js'
 import type { RequestActor, RequestContext } from '@/context.types.js'
 
 /**
@@ -79,6 +80,11 @@ export class ContextService {
 	 */
 	locale(): string | undefined {
 		return currentLocale()
+	}
+
+	/** Whether the operation belongs to a test ({@link runInTest}). */
+	isTest(): boolean {
+		return isInTest()
 	}
 
 	/** Convenience for the most common {@link set}: attaching the authenticated actor. */

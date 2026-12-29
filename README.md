@@ -145,6 +145,16 @@ await this.markOverdue.execute(input, { reader: systemReader() }) // { kind: 'sy
 
 `zod` is a peer for `readerSchema`.
 
+## Tests
+
+`runInTest({ runId }, work)` marks an operation as part of a test. Inside it
+`@turystack/nestjs-database` writes test rows; outside, it does not see them.
+`@turystack/nestjs-events` carries the mark to the worker. `isInTest()` and
+`currentTest()` read it.
+
+Whoever opens it proves the test first: `@turystack/nestjs-testing` checks the
+key and the run of a request.
+
 ## Specs
 
 `@turystack/nestjs-context/testing` exports `fixedClock(now)`: a real
